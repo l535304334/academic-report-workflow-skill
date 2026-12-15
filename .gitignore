@@ -1,0 +1,14 @@
+# Local personal settings; do not publish these by default
+USER_PREFERENCES.md
+
+# Temporary outputs
+.tmp/
+temp/
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# Python cache
+__pycache__/
+*.py[cod]
