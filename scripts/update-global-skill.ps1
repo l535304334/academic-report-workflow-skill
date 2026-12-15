@@ -73,7 +73,7 @@ try {
         }
         $tempCloneDir = Join-Path ([System.IO.Path]::GetTempPath()) ("arw-skill-" + [Guid]::NewGuid().ToString("N"))
         Write-Host "Cloning $RepoUrl (branch: $Branch)..."
-        & git clone --depth 1 --branch $Branch $RepoUrl $tempCloneDir
+        & git -c core.autocrlf=false clone --depth 1 --branch $Branch $RepoUrl $tempCloneDir
         if ($LASTEXITCODE -ne 0) {
             throw "git clone failed with exit code $LASTEXITCODE."
         }
