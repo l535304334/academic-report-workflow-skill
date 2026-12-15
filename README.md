@@ -1,10 +1,12 @@
 # Academic Report Workflow
 
+**中文（默认）** | [English](README.en.md)
+
 **学术与技术报告全流程工作流 Skill**
 
 一个面向正式研究与技术文档的可复用 Google Antigravity Agent Skill，覆盖需求分析、研究设计、文献核验、报告撰写、技术审查、格式验收、独立审计与定稿冻结。
 
-- GitHub 仓库：`https://github.com/l535304334/academic-report-workflow`
+- GitHub 仓库：`https://github.com/l535304334/academic-report-workflow-skill`
 - 当前版本：`v1.0.0`
 
 ## 1. 适用范围
@@ -21,7 +23,7 @@
 ## 2. 目录结构
 
 ```text
-academic-report-workflow/
+academic-report-workflow-skill/
 ├── .agents/
 │   └── skills/
 │       └── academic-report-workflow/
@@ -58,10 +60,11 @@ academic-report-workflow/
 ├── CONTRIBUTING.md
 ├── LICENSE-DECISION.md
 ├── README.md
+├── README.en.md
 └── .gitignore
 ```
 
-## 3. 安装与使用
+## 3. 安装、更新与调用
 
 ### 方式一：安装为本机全局 Skill（推荐跨项目复用）
 
@@ -71,11 +74,14 @@ Antigravity 官方个人全局 Skill 目录（Windows）为：
 %USERPROFILE%\.gemini\config\skills\academic-report-workflow\
 ```
 
-可通过仓库自带的 PowerShell 脚本一键安装或从 GitHub 更新（脚本会在覆盖前自动备份旧版本到 `%USERPROFILE%\.gemini\config\skill-backups\` 并校验文件 SHA-256）：
+可通过仓库自带的 PowerShell 脚本一键安装或从 GitHub 更新。该脚本支持**幂等 SHA 校验**：在联网更新时会先通过 `git ls-remote` 比对远端 `main` 最新提交 SHA 与本地已安装记录（保存在 `%USERPROFILE%\.gemini\config\skill-backups\academic-report-workflow.sha`）；若已是最新版本则直接跳过克隆和重复备份（传入 `-Force` 可强制重装）。覆盖更新前会自动备份旧版本并逐文件校验 SHA-256：
 
 ```powershell
-# 从 GitHub 安装或更新到全局 Skill 目录
+# 从 GitHub 安装或检查更新到全局 Skill 目录
 powershell -ExecutionPolicy Bypass -File scripts/update-global-skill.ps1
+
+# 强制重新安装（跳过 SHA 一致性快路径）
+powershell -ExecutionPolicy Bypass -File scripts/update-global-skill.ps1 -Force
 
 # 或从当前本地仓库目录离线安装
 powershell -ExecutionPolicy Bypass -File scripts/update-global-skill.ps1 -LocalSource .
@@ -89,9 +95,17 @@ powershell -ExecutionPolicy Bypass -File scripts/update-global-skill.ps1 -LocalS
 
 全局安装或更新后，请重启或重新加载 Antigravity，并在 `Customizations`（自定义）> `Skills`（技能）界面确认 `academic-report-workflow` 已加载。
 
+#### 关于自动更新
+
+`scripts/update-global-skill.ps1` 已内置“无更新秒退、有更新才下载备份”的幂等检查，可直接配合以下任一方式实现定时自动拉取：
+
+- **Windows 任务计划程序（推荐）**：定时或登录时执行 `powershell -ExecutionPolicy Bypass -File "<脚本路径>"`，不依赖 Antigravity 客户端常开。
+- **Antigravity `/schedule`**：在应用内配置周期性任务触发上述更新命令。
+- **说明**：脚本自动更新的是磁盘上的全局 Skill 文件；如果更新发生时 Antigravity 桌面端或 IDE 正在运行，仍需重启/重载（或 CLI 中运行 `/skills reload`）才会加载新版元数据。
+
 ### 方式二：作为工作区 Skill 随仓库使用
 
-1. 克隆本仓库或下载解压 `academic-report-workflow`。
+1. 克隆本仓库或下载解压 `academic-report-workflow-skill`。
 2. 在 Antigravity 中打开工作区根目录，或将 `.agents/skills/academic-report-workflow/` 放入目标项目的 `.agents/skills/` 下。
 3. 工作区 Skill 的标准路径：
 

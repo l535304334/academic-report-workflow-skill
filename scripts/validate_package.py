@@ -157,7 +157,14 @@ def check_references_integrity(root: Path) -> None:
 
     # 3) Check Markdown links inside all .md files under skill_dir and root docs.
     md_files = list(skill_dir.rglob("*.md")) + [
-        p for p in (root / "README.md", root / "CONTRIBUTING.md", root / "CHANGELOG.md") if p.is_file()
+        p
+        for p in (
+            root / "README.md",
+            root / "README.en.md",
+            root / "CONTRIBUTING.md",
+            root / "CHANGELOG.md",
+        )
+        if p.is_file()
     ]
     for md in md_files:
         content = md.read_text(encoding="utf-8")
@@ -167,6 +174,16 @@ def check_references_integrity(root: Path) -> None:
             resolved = (md.parent / target).resolve()
             if not resolved.exists():
                 raise AssertionError(f"Broken relative link '{target}' in {md.relative_to(root)}")
+
+    readme_zh = (root / "README.md").read_text(encoding="utf-8")
+    readme_en_path = root / "README.en.md"
+    if not readme_en_path.is_file():
+        raise AssertionError("Missing English README: README.en.md")
+    readme_en = readme_en_path.read_text(encoding="utf-8")
+    if "(README.en.md)" not in readme_zh:
+        raise AssertionError("README.md must link to README.en.md for language switching.")
+    if "(README.md)" not in readme_en:
+        raise AssertionError("README.en.md must link back to README.md for language switching.")
 
 
 def check_markdown_encoding(root: Path) -> None:
@@ -216,12 +233,15 @@ def check_workflow_consistency(root: Path) -> None:
     skill_dir = root / ".agents" / "skills" / "academic-report-workflow"
     skill_text = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
     readme_text = (root / "README.md").read_text(encoding="utf-8")
+    readme_en_text = (root / "README.en.md").read_text(encoding="utf-8")
 
     for mode in MODES:
         if f"`{mode}`" not in skill_text:
             raise AssertionError(f"SKILL.md is missing mode `{mode}`.")
         if mode not in readme_text:
             raise AssertionError(f"README.md is missing mode {mode}.")
+        if mode not in readme_en_text:
+            raise AssertionError(f"README.en.md is missing mode {mode}.")
 
     invariants = [
         ("REVIEW read-only", r"REVIEW.*read-only"),

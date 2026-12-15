@@ -2,17 +2,19 @@
 .SYNOPSIS
     Install or update the academic-report-workflow Skill into Antigravity's global skills directory.
 .DESCRIPTION
-    Clones the repository from GitHub (or reads from -LocalSource), validates the Skill package,
+    Performs a fast remote SHA check via git ls-remote (unless -LocalSource or -Force is specified),
+    clones the repository from GitHub (or reads from -LocalSource), validates the Skill package,
     backs up any existing global installation with SHA-256 verification, copies the Skill files,
     and verifies byte-for-byte SHA-256 parity on the installed files.
 #>
 [CmdletBinding()]
 param(
-    [string]$RepoUrl = "https://github.com/l535304334/academic-report-workflow.git",
+    [string]$RepoUrl = "https://github.com/l535304334/academic-report-workflow-skill.git",
     [string]$Branch = "main",
     [string]$TargetDir = (Join-Path $env:USERPROFILE ".gemini\config\skills\academic-report-workflow"),
     [string]$BackupRoot = (Join-Path $env:USERPROFILE ".gemini\config\skill-backups"),
-    [string]$LocalSource = ""
+    [string]$LocalSource = "",
+    [switch]$Force
 )
 
 $ErrorActionPreference = "Stop"
@@ -58,6 +60,7 @@ function Assert-DirectoryParity {
 
 $tempCloneDir = $null
 $sourceRoot = $null
+$stateFile = Join-Path $BackupRoot "academic-report-workflow.sha"
 
 try {
     if (-not [string]::IsNullOrWhiteSpace($LocalSource)) {
@@ -71,6 +74,19 @@ try {
         if (-not $gitCmd) {
             throw "git command not found on PATH. Install Git or pass -LocalSource."
         }
+
+        if (-not $Force -and (Test-Path -LiteralPath $stateFile -PathType Leaf) -and (Test-Path -LiteralPath (Join-Path $TargetDir "SKILL.md") -PathType Leaf)) {
+            $installedSha = (Get-Content -LiteralPath $stateFile -Raw).Trim()
+            $remoteLine = & git ls-remote $RepoUrl "refs/heads/$Branch" 2>$null
+            if ($LASTEXITCODE -eq 0 -and $remoteLine) {
+                $remoteSha = ($remoteLine -split '\s+')[0].Trim()
+                if ($remoteSha -and ($remoteSha -eq $installedSha)) {
+                    Write-Host "UP TO DATE: academic-report-workflow is already at $remoteSha (use -Force to reinstall)."
+                    exit 0
+                }
+            }
+        }
+
         $tempCloneDir = Join-Path ([System.IO.Path]::GetTempPath()) ("arw-skill-" + [Guid]::NewGuid().ToString("N"))
         Write-Host "Cloning $RepoUrl (branch: $Branch)..."
         & git -c core.autocrlf=false clone --depth 1 --branch $Branch $RepoUrl $tempCloneDir
@@ -138,6 +154,13 @@ try {
     Copy-Item -Path (Join-Path $sourceSkillDir "*") -Destination $TargetDir -Recurse -Force
 
     $installedCount = Assert-DirectoryParity -ExpectedDir $sourceSkillDir -ActualDir $TargetDir -Label "Global install verification"
+
+    if ($sourceCommit -match '^[0-9a-f]{40}$') {
+        if (-not (Test-Path -LiteralPath $BackupRoot)) {
+            New-Item -ItemType Directory -Path $BackupRoot -Force | Out-Null
+        }
+        Set-Content -LiteralPath $stateFile -Value $sourceCommit -Encoding Ascii -NoNewline
+    }
 
     Write-Host ""
     Write-Host "SUCCESS: Installed academic-report-workflow globally."
