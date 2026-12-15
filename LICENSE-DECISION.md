@@ -1,10 +1,7 @@
 # License Decision
 
-No license is included in this initial package.
+No license is included in this repository (`v1.0.0`), and no open-source license has been selected yet.
 
-Before making the GitHub repository public, choose a license deliberately. For example:
-- MIT: permissive license commonly used for reusable code and tooling.
-- Apache-2.0: permissive license with an express patent grant.
-- CC BY 4.0: commonly used for documentation and other creative materials.
+Without an explicit license, standard copyright restrictions apply by default and reuse rights are not granted automatically.
 
-Do not assume that a public GitHub repository automatically grants reuse rights. Add the full license text and update this note before publishing if you want to grant permissions.
+Before granting public reuse rights, the repository owner should deliberately choose a license (for example, `MIT`, `Apache-2.0`, or `CC BY 4.0`), add the full `LICENSE` text, and update this file and `README.md`.

@@ -1,13 +1,25 @@
 # Local personal settings; do not publish these by default
 USER_PREFERENCES.md
+*.local.md
 
-# Temporary outputs
+# Secrets and local environment files
+.env
+.env.*
+
+# Temporary and backup files
 .tmp/
 temp/
+backups/
 *.tmp
+*.bak
+*.swp
 *.log
 .DS_Store
 Thumbs.db
+
+# IDE folders
+.vscode/
+.idea/
 
 # Python cache
 __pycache__/

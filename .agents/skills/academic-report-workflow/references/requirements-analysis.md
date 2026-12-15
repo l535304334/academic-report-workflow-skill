@@ -5,7 +5,9 @@
 - **Mandatory:** explicitly required by a formal brief, policy, template, or authorized supervisor/client.
 - **User/owner preference:** explicit preference that shapes delivery but does not override mandatory rules.
 - **Recommended:** good practice, not compulsory.
-- **AI proposal:** suggestion requiring approval before becoming a project decision.
+- **AI proposal:** suggestion requiring approval before becoming a project decision; never promote an AI proposal into a mandatory requirement silently.
+
+Always obtain and inspect the formal task brief, institutional rules, and original template before drafting.
 - **Open question:** missing or conflicting information that may affect scope or compliance.
 
 ## Requirement traceability matrix

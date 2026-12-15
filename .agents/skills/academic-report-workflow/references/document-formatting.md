@@ -14,7 +14,9 @@ Inspect the exact supplied template before creating or formatting a formal docum
 - reference style;
 - fields, hyperlinks, and cross-references.
 
-Treat the original file as the master where feasible. Do not recreate a visually similar document while discarding required structure.
+Treat the original file as the master where feasible. Never draft or format freely first and then attempt to force-fit the text into an official template afterward. Do not recreate a visually similar document while discarding required structure.
+
+In `FORMAT` mode, modify only layout, styles, typography, tables, figures, citation/reference formatting, and pagination; never alter technical design, research methods, claims, data, or conclusions.
 
 ## DOCX structural checks
 

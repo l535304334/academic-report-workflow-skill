@@ -2,18 +2,19 @@
 
 **学术与技术报告全流程工作流 Skill**
 
-一个面向正式研究与技术文档的可复用 Agent Skill，覆盖需求分析、研究设计、文献核验、报告写作、技术审查、格式验收、独立审计和定稿冻结。
+一个面向正式研究与技术文档的可复用 Google Antigravity Agent Skill，覆盖需求分析、研究设计、文献核验、报告撰写、技术审查、格式验收、独立审计与定稿冻结。
 
-本仓库同时是一个可直接由 Google Antigravity 识别的 Skill 项目。
+- GitHub 仓库：`https://github.com/l535304334/academic-report-workflow`
+- 当前版本：`v1.0.0`
 
 ## 1. 适用范围
 
-- 本科毕业设计、开题报告
+- 毕业设计、开题报告
 - 学术论文、文献综述
 - 技术报告、系统设计报告
 - 可行性研究报告
 - 科研项目申请书、研究方案
-- 其他有正式要求、证据和交付规范的文档
+- 其他有正式要求、证据约束与交付规范的文档
 
 本 Skill 不适用于普通邮件、聊天消息、纯创意写作或一般代码开发，除非用户明确要求采用本工作流。
 
@@ -26,129 +27,179 @@ academic-report-workflow/
 │       └── academic-report-workflow/
 │           ├── SKILL.md
 │           ├── references/
+│           │   ├── academic-writing.md
+│           │   ├── document-formatting.md
+│           │   ├── independent-audit.md
+│           │   ├── literature-verification.md
+│           │   ├── requirements-analysis.md
+│           │   ├── technical-review.md
+│           │   ├── token-management.md
+│           │   └── workflow.md
 │           ├── templates/
+│           │   ├── DECISIONS.md
+│           │   ├── FINAL_ACCEPTANCE.md
+│           │   ├── LITERATURE_LEDGER.md
+│           │   ├── PROJECT_CONTEXT.md
+│           │   ├── REQUIREMENTS.md
+│           │   └── REVIEW_REPORT.md
 │           └── checklists/
+│               ├── drafting-checklist.md
+│               ├── final-delivery-checklist.md
+│               └── prewriting-checklist.md
 ├── examples/
+│   └── example-prompts.md
 ├── scripts/
-├── README.md
+│   ├── run_tests.py
+│   ├── update-global-skill.ps1
+│   └── validate_package.py
+├── tests/
+│   └── test_skill_package.py
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
+├── LICENSE-DECISION.md
+├── README.md
 └── .gitignore
 ```
 
-## 3. 在 Antigravity 中使用
+## 3. 安装与使用
 
-### 作为工作区 Skill
+### 方式一：安装为本机全局 Skill（推荐跨项目复用）
 
-1. 下载本仓库 ZIP 并解压。
-2. 在 Antigravity 中打开解压后的最外层 `academic-report-workflow` 文件夹。
-3. 等待 Antigravity 扫描工作区自定义项。
-4. 在对话框输入：
-
-```text
-/academic-report-workflow
-```
-
-也可以直接描述任务，由 Agent 根据 Skill 的描述判断是否调用。
-
-工作区 Skill 的标准位置：
-
-```text
-<workspace-root>/.agents/skills/academic-report-workflow/SKILL.md
-```
-
-### 安装为全局 Skill
-
-若希望在所有 Antigravity 项目中使用，将整个：
-
-```text
-.agents/skills/academic-report-workflow/
-```
-
-复制到 Windows 用户目录：
+Antigravity 官方个人全局 Skill 目录（Windows）为：
 
 ```text
 %USERPROFILE%\.gemini\config\skills\academic-report-workflow\
 ```
 
-最终应存在：
+可通过仓库自带的 PowerShell 脚本一键安装或从 GitHub 更新（脚本会在覆盖前自动备份旧版本到 `%USERPROFILE%\.gemini\config\skill-backups\` 并校验文件 SHA-256）：
+
+```powershell
+# 从 GitHub 安装或更新到全局 Skill 目录
+powershell -ExecutionPolicy Bypass -File scripts/update-global-skill.ps1
+
+# 或从当前本地仓库目录离线安装
+powershell -ExecutionPolicy Bypass -File scripts/update-global-skill.ps1 -LocalSource .
+```
+
+安装完成后应存在：
 
 ```text
 %USERPROFILE%\.gemini\config\skills\academic-report-workflow\SKILL.md
 ```
 
-全局安装后，关闭并重新打开 Antigravity，或使用界面中的 Customizations/Skills 管理入口确认已加载。
+全局安装或更新后，请重启或重新加载 Antigravity，并在 `Customizations`（自定义）> `Skills`（技能）界面确认 `academic-report-workflow` 已加载。
 
-> 注意：工作区 Skill 适合随 GitHub 仓库共享；全局 Skill 适合个人跨项目使用。两者可以同时存在。若同名 Skill 同时存在，Antigravity 的作用域优先级以官方文档为准。
+### 方式二：作为工作区 Skill 随仓库使用
 
-## 4. 推荐调用方式
+1. 克隆本仓库或下载解压 `academic-report-workflow`。
+2. 在 Antigravity 中打开工作区根目录，或将 `.agents/skills/academic-report-workflow/` 放入目标项目的 `.agents/skills/` 下。
+3. 工作区 Skill 的标准路径：
 
-先初始化项目，不要立即写作：
+```text
+<workspace-root>/.agents/skills/academic-report-workflow/SKILL.md
+```
+
+> 作用域优先级说明：根据 Google Antigravity 官方文档，工作区 `.agents/skills/` 优先级高于全局 `~/.gemini/config/skills/`，后者高于 `~/.agents/skills/`。若同一机器既安装了全局版又在当前项目放置了工作区版，将优先加载当前工作区版本。
+
+### 在其他 Antigravity 项目中调用
+
+安装为全局 Skill 后，在任意项目的对话框中输入 `/academic-report-workflow` 并附带目标模式即可调用，也可直接描述正式报告任务由 Agent 自动触发。
+
+## 4. 使用示例
+
+先初始化项目，不要立即写作（`PLAN`）：
 
 ```text
 /academic-report-workflow
-请以 PLAN 模式初始化当前项目。先盘点正式要求、原始模板和现有资料，建立需求追踪矩阵与问题清单。暂不撰写正文、暂不修改原始文件。
+请以 PLAN 模式初始化当前项目。先盘点正式任务书、原始模板和现有资料，建立需求追踪矩阵与问题清单。暂不撰写正文、暂不修改原始文件。
 ```
 
-只审查、不修改：
+检索并核验文献（`RESEARCH`）：
 
 ```text
 /academic-report-workflow
-请以 REVIEW 模式审查指定报告。只给出有证据的问题、严重程度和修改建议，不修改或生成文件。
+请以 RESEARCH 模式围绕研究问题检索一手文献（含反例与局限），记录 L1/L2/L3 核验级别和证据矩阵，先核验证据再形成结论。暂不撰写正文。
 ```
 
-按意见定向修改：
+只审查、不修改（`REVIEW`）：
 
 ```text
 /academic-report-workflow
-请以 REVISE 模式，只处理已确认的 P0/P1 问题。保持其他已通过内容不变，完成后提供修改清单和针对性复核证据。
+请以 REVIEW 模式审查指定报告。只输出有证据的问题、P0-P3 严重程度和修改建议，严格只读，不修改或新建任何文件。
 ```
 
-最终独立验收：
+按确认意见定向修改（`REVISE`）：
 
 ```text
 /academic-report-workflow
-请以 AUDIT 模式独立验收最终交付物。不要采信执行者自报的 PASS；直接检查实际文件和证据。未检查项目标记 NOT CHECKED。
+请以 REVISE 模式，只处理已确认的 P0/P1 问题 [IDs]。保持已通过内容不变，不扩大修改范围，完成后提供修改清单与针对性复核证据。
 ```
 
-## 5. 核心工作模式
+格式与模板修复（`FORMAT`）：
 
-| 模式 | 用途 | 是否默认修改文件 |
+```text
+/academic-report-workflow
+请以 FORMAT 模式按官方主模板修复指定文档的样式、图表编号、参考文献格式与分页排版，不得修改技术方案、研究方法或实验结论。
+```
+
+最终独立验收（`AUDIT`）：
+
+```text
+/academic-report-workflow
+请以 AUDIT 模式独立验收最终交付物。直接核对实际文件与验收矩阵，不采信执行者自报的 PASS，未检查项目必须标记 NOT CHECKED，不修改文件。
+```
+
+定稿归档与冻结（`FREEZE`）：
+
+```text
+/academic-report-workflow
+请以 FREEZE 模式完成定稿归档：保留全部历史版本（不删除旧版），记录最终文件名、版本号、日期与 SHA-256 校验值，满足停止条件后停止继续润色。
+```
+
+更多八种模式的英文提示词示例见 [examples/example-prompts.md](examples/example-prompts.md)。
+
+## 5. 八种核心工作模式与边界
+
+| 模式 | 用途 | 核心边界约束 |
 |---|---|---|
-| PLAN | 初始化、拆解要求、制定路线 | 否 |
-| RESEARCH | 文献、证据、研究设计 | 否，除非明确要求 |
-| DRAFT | 起草报告 | 是，按要求 |
-| REVIEW | 独立审查，只给意见 | 否 |
-| REVISE | 根据已确认意见定向修改 | 是 |
-| FORMAT | 排版、模板和格式修复 | 是 |
-| AUDIT | 独立最终验收 | 否 |
-| FREEZE | 定稿、归档、版本冻结 | 仅按明确授权执行 |
+| `PLAN` | 项目初始化、需求分析、路线规划 | 先读正式要求与原始模板，不撰写正文 |
+| `RESEARCH` | 文献检索、证据核验、研究设计 | 禁止先定结论再凑文献，区分 L1/L2/L3 核验 |
+| `DRAFT` | 正式报告撰写 | 以官方模板为主件，禁止将计划功能写成已实现 |
+| `REVIEW` | 独立审查，只给意见 | 严格只读，禁止擅自修改或新建文件 |
+| `REVISE` | 根据确认意见定向修改 | 禁止无故重写已通过内容或无限扩展问题 |
+| `FORMAT` | 文档格式和排版修复 | 禁止擅自改变技术方案、研究方法或结论 |
+| `AUDIT` | 独立最终验收 | 核对实际交付物，未检查项不得标记 `PASS` |
+| `FREEZE` | 正式定稿、归档和版本冻结 | 禁止擅自删除历史版本，达标后必须停止修改 |
 
-用户明确指定的模式优先。不得因为 Skill 被调用就自动执行全部阶段。
+用户明确指定的模式优先；不得因为 Skill 被调用就自动跑完全部阶段。
 
 ## 6. 模型与个人偏好
 
 本 Skill 不将某一模型供应商或型号写死为通用要求。执行时必须遵守用户在当前对话、项目规则或个人配置中明确给出的模型限制、思考强度和额度约束。
 
-如需设置长期个人偏好，可在自己的本地项目根目录创建 `USER_PREFERENCES.md`，并在 `.gitignore` 中保持忽略，避免把私人配置误推送到公开仓库。
+如需设置本地个人偏好，可在本地项目根目录创建 `USER_PREFERENCES.md`（已在 `.gitignore` 中默认忽略），避免把私人配置误推送到公开仓库。
 
-## 7. 验证 Skill 包
+## 7. 自动化验证与测试
 
 在仓库根目录执行：
 
 ```bash
 python scripts/validate_package.py
+python scripts/run_tests.py
 ```
 
-该脚本仅检查基础目录、SKILL.md 元数据和引用文件是否存在，不代替 Antigravity 内的真实加载测试。
+其中 `validate_package.py` 检查目录结构、YAML 元数据、引用完整性、UTF-8 编码、模板完整性、规则一致性、示例覆盖、敏感信息/项目专属残留及空/重复文件；`run_tests.py` 额外执行故障注入测试与 PowerShell 脚本语法检查。
+
+> 说明：离线脚本不能替代在 Antigravity 实际运行环境中的界面加载与交互式调用检查。
 
 ## 8. 版本与许可
 
-当前为初始版本 `1.0.0`。上传 GitHub 前，请自行选择并添加适合的开源许可证。仓库未预置许可证，避免替用户擅自决定授权范围。
+- 当前正式版本：`v1.0.0`。
+- **尚未指定开源许可证**：本仓库暂未选择或附带开源许可证（详见 [LICENSE-DECISION.md](LICENSE-DECISION.md)），不默认授予再分发或衍生授权。如需对外授权，请由仓库所有者明确决定并添加相应 `LICENSE` 文件。
 
-## 9. 官方文档
+## 9. 官方参考
 
-- [Google Antigravity — Agent Skills](https://antigravity.google/docs/skills/)
-- [Google Antigravity — Customization discovery](https://antigravity.google/docs/customization-discovery/)
+- [Google Antigravity — Agent Skills](https://antigravity.google/docs/skills)
+- [Google Antigravity — Customization discovery](https://antigravity.google/docs/customization-discovery)
 
-官方文档可能更新；若安装路径或界面发生变化，以当前官方文档为准。
+官方文档可能更新；若安装路径或界面入口变化，以当前官方文档为准。

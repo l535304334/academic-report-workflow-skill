@@ -10,7 +10,7 @@
 - Identify official requirements, templates, decisions, evidence, and unknowns.
 - Record file versions and provenance where useful.
 
-**Outputs:** source inventory, project context, initial open questions.
+**Outputs:** source inventory, [../templates/PROJECT_CONTEXT.md](../templates/PROJECT_CONTEXT.md), initial open questions. Use [../checklists/prewriting-checklist.md](../checklists/prewriting-checklist.md) before proceeding to drafting.
 
 **Gate:** the authoritative requirements and required source materials are available or gaps are explicitly recorded.
 
@@ -47,7 +47,7 @@
 
 - Map requirements and evidence to sections.
 - Define the purpose of each section.
-- Draft from approved evidence and decisions.
+- Draft from approved evidence and decisions (see [../checklists/drafting-checklist.md](../checklists/drafting-checklist.md)).
 - Use the official template as the document master.
 - Maintain consistent terminology and citation mapping.
 
@@ -77,13 +77,14 @@ A reviewer who did not make the changes checks the actual artifacts against the 
 
 **Gate:** mandatory acceptance criteria pass; unresolved items are visible and accepted by the owner.
 
-## Stage 9 — Freeze and handoff
+## Stage 9 — Freeze and handoff (`FREEZE`)
 
-- Mark the approved version.
-- Preserve previous versions.
-- Record final filenames, version, date, and hashes where useful.
+- Mark the approved version (e.g., `v1.0.0`) and update [../templates/PROJECT_CONTEXT.md](../templates/PROJECT_CONTEXT.md).
+- Verify [../checklists/final-delivery-checklist.md](../checklists/final-delivery-checklist.md) before freezing.
+- Preserve and archive all historical versions cleanly; **never delete historical versions without explicit user authorization**.
+- Record final filenames, version, date, and SHA-256 hashes where useful.
 - Provide a concise handoff and list any deferred work.
-- Stop optional polishing.
+- Stop optional polishing immediately once acceptance criteria are met.
 
 ## Change control
 

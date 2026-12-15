@@ -11,7 +11,7 @@ Define:
 - inclusion/exclusion criteria;
 - target evidence types.
 
-Search for evidence that may disconfirm the proposed claim, not only evidence that supports it.
+Search for evidence that may disconfirm the proposed claim, not only evidence that supports it. Never form a conclusion first and cherry-pick literature afterward to justify it.
 
 ## Source preference
 

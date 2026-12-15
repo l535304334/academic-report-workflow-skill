@@ -4,7 +4,7 @@
 
 The auditor should not rely solely on the author's completion report, change log, screenshots, or self-assigned status. Inspect the actual final artifacts.
 
-Where possible, separate editing from auditing. If the same agent must do both, use a fresh audit pass and explicitly disclose that it is not fully independent.
+Where possible, separate editing from auditing. Do not treat self-verification by the drafting or revising agent as an independent audit. If the same agent must do both, use a fresh audit pass and explicitly disclose the independence limitation.
 
 ## Acceptance statuses
 
@@ -14,7 +14,7 @@ Where possible, separate editing from auditing. If the same agent must do both, 
 - `NOT CHECKED`: no adequate evidence was inspected.
 - `NOT APPLICABLE`: criterion does not apply; give a reason.
 
-Never convert NOT CHECKED into PASS because the project author says it is complete.
+Never convert `NOT CHECKED` into `PASS` because the project author says it is complete. Record findings in [../templates/REVIEW_REPORT.md](../templates/REVIEW_REPORT.md) and final acceptance statuses in [../templates/FINAL_ACCEPTANCE.md](../templates/FINAL_ACCEPTANCE.md).
 
 ## Audit matrix
 

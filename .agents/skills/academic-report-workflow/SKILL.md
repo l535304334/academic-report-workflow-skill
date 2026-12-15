@@ -7,20 +7,20 @@ description: Use when planning, researching, drafting, reviewing, revising, form
 
 Use this skill to manage formal research and technical-document work with traceable requirements, evidence-based claims, controlled revisions, and verifiable delivery.
 
-## 1. First identify the requested mode
+## 1. First identify the requested mode and boundaries
 
-Infer the smallest mode that satisfies the user's request. If the user names a mode, follow it.
+Infer the smallest mode that satisfies the user's request. If the user names a mode, follow it strictly.
 
-- `PLAN`: initialize a project, inspect requirements and source materials, define scope, milestones, and acceptance criteria.
-- `RESEARCH`: retrieve and verify literature, build evidence matrices, compare methods, and design research or experiments.
-- `DRAFT`: create or extend a report using approved requirements, evidence, decisions, and the required template.
-- `REVIEW`: inspect specified materials and provide findings only. Do not edit or create files.
-- `REVISE`: implement an explicitly approved set of changes while preserving content that already passed review.
-- `FORMAT`: repair document structure, styles, citations, tables, figures, pagination, and rendering.
-- `AUDIT`: independently verify actual deliverables against acceptance criteria. Do not modify files unless separately authorized.
-- `FREEZE`: prepare the approved final version, archive prior versions, record checksums and close the stage.
+- `PLAN`: initialize a project, inspect formal brief/rules/template and source materials, define scope, milestones, and acceptance criteria. Does not edit original source briefs or draft report prose.
+- `RESEARCH`: retrieve and verify literature, build evidence matrices, compare methods, and design research or experiments before drafting conclusions.
+- `DRAFT`: create or extend a report using approved requirements, verified evidence, decisions, and the official master template.
+- `REVIEW`: inspect specified materials and provide prioritized findings only. **Hard rule: strictly read-only; never edit, create, or overwrite project files.**
+- `REVISE`: implement only explicitly confirmed findings while preserving all content that already passed review. **Hard rule: never rewrite approved sections without explicit reason and never expand scope beyond confirmed items.**
+- `FORMAT`: repair document structure, styles, citation/bibliography formatting, tables, figures, pagination, and rendering. **Hard rule: never alter technical design, research methods, claims, data, or conclusions.**
+- `AUDIT`: independently verify actual deliverables against acceptance criteria. **Hard rule: read-only unless separately authorized; never treat author/executor self-check as independent audit; never mark an unchecked item `PASS` (must mark `NOT CHECKED`).**
+- `FREEZE`: archive prior versions cleanly, record the final manifest, version, date, and checksums, and stop optional polishing. **Hard rule: never delete historical versions without explicit user authorization.**
 
-Do not run the entire workflow automatically. A request for review is not permission to revise. A request for formatting is not permission to rewrite research content.
+Do not run the entire workflow automatically. Only address issues required by the active mode. A request for review is not permission to revise; a request for formatting is not permission to rewrite technical or research content.
 
 ## 2. Establish the source of truth
 
@@ -32,7 +32,7 @@ Before substantive work, identify and distinguish:
 4. AI recommendations and assumptions.
 5. Open questions.
 
-Never silently promote an AI recommendation into a formal requirement. If authoritative sources conflict, record the conflict and ask for a decision when it materially affects the work.
+Never silently promote an AI recommendation into a formal requirement. Always inspect formal task briefs, institutional rules, and the original template before drafting. If authoritative sources conflict, record the conflict and ask for a decision when it materially affects the work.
 
 For an existing project, inspect its current context, decisions, requirements, progress, and file index before asking the user to repeat known information.
 
@@ -60,7 +60,8 @@ For important factual or research claims, record the supporting source and what 
 ## 5. Protect academic and technical integrity
 
 - Never invent papers, authors, DOI, publication data, quotations, URLs, experiments, measurements, tests, features, or results.
-- Never present planned work as completed work.
+- Never form a conclusion first and cherry-pick literature afterward to justify it; search for disconfirming evidence as well.
+- Never present planned work or future features as implemented or completed work.
 - Do not overstate what an abstract, snippet, or secondary source supports.
 - Distinguish metadata verification, abstract-level verification, and full-text verification.
 - Preserve uncertainty where evidence is incomplete.
@@ -76,7 +77,7 @@ Classify findings:
 - `P2`: worthwhile improvement but not a delivery blocker.
 - `P3`: optional polish or future-stage work.
 
-Resolve P0 first. Resolve P1 before delivery unless the owner explicitly accepts a documented deferral. Do not let P2/P3 expand the current task without approval.
+Resolve P0 first. Resolve P1 before delivery unless the owner explicitly accepts a documented deferral. Do not let P2/P3 or unconfirmed new findings expand the current revision round endlessly without explicit approval.
 
 Before revising:
 1. Consolidate duplicate findings.
@@ -86,13 +87,13 @@ Before revising:
 5. Make the smallest change that fixes the issue.
 6. Run targeted regression checks.
 
-Do not rewrite already-approved sections merely to make them sound different.
+Do not rewrite already-approved sections merely to make them sound different. Stop revising immediately once the active stop criteria are satisfied.
 
 ## 7. Use templates and preserve document masters
 
 When an official Word or other document template exists, inspect it before drafting or formatting. Treat the supplied template as the master. Preserve its required structure, styles, page settings, fields, and sections.
 
-Do not invent a cover page, contents page, headers, footers, numbering, or title hierarchy unless permitted by the official template or explicitly requested.
+Never draft or format freely first and then force-fit the text into an official template afterward. Do not invent a cover page, contents page, headers, footers, numbering, or title hierarchy unless permitted by the official template or explicitly requested.
 
 Use Markdown as a useful working source when appropriate, but do not assume Markdown rendering is equivalent to the final DOCX/PDF layout.
 
@@ -108,7 +109,7 @@ Use Markdown as a useful working source when appropriate, but do not assume Mark
 
 ## 9. Independent audit rules
 
-An audit must inspect the actual deliverable, not merely its change log or the author's self-reported status.
+An audit must inspect the actual deliverable, not merely its change log or the author's self-reported status. Do not treat self-verification by the drafting/revising agent as an independent audit; if a separate auditor is unavailable, state the independence limitation explicitly.
 
 Use these statuses:
 
@@ -118,7 +119,7 @@ Use these statuses:
 - `NOT CHECKED`: no adequate evidence was inspected.
 - `NOT APPLICABLE`: criterion does not apply, with reason.
 
-For each material finding, report the artifact, location, evidence, severity, and required action. Never mark an unchecked item PASS.
+For each material finding, report the artifact, location, evidence, severity, and required action. Never mark a `NOT CHECKED` item as `PASS`.
 
 ## 10. Stop and freeze
 
@@ -131,22 +132,22 @@ Stop revising when:
 - cross-file contradictions are resolved;
 - deliverables are complete and independently audited.
 
-After freeze, reopen only for supervisor/client feedback, material factual errors, citation errors, mandatory-compliance failures, or changes that affect the conclusions. Route optional improvements to a later stage.
+After freeze, preserve all archived historical versions (never delete them without explicit authorization) and reopen only for supervisor/client feedback, material factual errors, citation errors, mandatory-compliance failures, or changes that affect the conclusions. Route optional improvements to a later stage.
 
 ## 11. Load detailed guidance progressively
 
-Read only the reference needed for the current mode:
+Read only the references, templates, and checklists needed for the active mode:
 
-- Requirements and project intake: `references/requirements-analysis.md`
-- Overall stages and gates: `references/workflow.md`
-- Literature and source verification: `references/literature-verification.md`
-- Technical/methodological review: `references/technical-review.md`
-- Academic prose and claims: `references/academic-writing.md`
-- DOCX and visual formatting: `references/document-formatting.md`
-- Independent audit: `references/independent-audit.md`
-- Token and agent management: `references/token-management.md`
-
-Use templates from `templates/` and checklists from `checklists/` only when relevant.
+| Mode(s) | Reference guide(s) | Template(s) & Checklist(s) |
+|---|---|---|
+| `PLAN` | [references/requirements-analysis.md](references/requirements-analysis.md), [references/workflow.md](references/workflow.md), [references/token-management.md](references/token-management.md) | [templates/PROJECT_CONTEXT.md](templates/PROJECT_CONTEXT.md), [templates/REQUIREMENTS.md](templates/REQUIREMENTS.md), [templates/DECISIONS.md](templates/DECISIONS.md), [checklists/prewriting-checklist.md](checklists/prewriting-checklist.md) |
+| `RESEARCH` | [references/literature-verification.md](references/literature-verification.md), [references/technical-review.md](references/technical-review.md) | [templates/LITERATURE_LEDGER.md](templates/LITERATURE_LEDGER.md), [templates/DECISIONS.md](templates/DECISIONS.md), [checklists/prewriting-checklist.md](checklists/prewriting-checklist.md) |
+| `DRAFT` | [references/academic-writing.md](references/academic-writing.md), [references/document-formatting.md](references/document-formatting.md) | [checklists/drafting-checklist.md](checklists/drafting-checklist.md) |
+| `REVIEW` | [references/technical-review.md](references/technical-review.md), [references/academic-writing.md](references/academic-writing.md), [references/independent-audit.md](references/independent-audit.md) | [templates/REVIEW_REPORT.md](templates/REVIEW_REPORT.md) |
+| `REVISE` | [references/workflow.md](references/workflow.md), [references/academic-writing.md](references/academic-writing.md), [references/token-management.md](references/token-management.md) | [templates/DECISIONS.md](templates/DECISIONS.md), [checklists/drafting-checklist.md](checklists/drafting-checklist.md) |
+| `FORMAT` | [references/document-formatting.md](references/document-formatting.md) | [checklists/final-delivery-checklist.md](checklists/final-delivery-checklist.md) |
+| `AUDIT` | [references/independent-audit.md](references/independent-audit.md), [references/document-formatting.md](references/document-formatting.md) | [templates/REVIEW_REPORT.md](templates/REVIEW_REPORT.md), [templates/FINAL_ACCEPTANCE.md](templates/FINAL_ACCEPTANCE.md), [checklists/final-delivery-checklist.md](checklists/final-delivery-checklist.md) |
+| `FREEZE` | [references/workflow.md](references/workflow.md), [references/independent-audit.md](references/independent-audit.md) | [templates/PROJECT_CONTEXT.md](templates/PROJECT_CONTEXT.md), [templates/FINAL_ACCEPTANCE.md](templates/FINAL_ACCEPTANCE.md), [checklists/final-delivery-checklist.md](checklists/final-delivery-checklist.md) |
 
 ## 12. Response discipline
 

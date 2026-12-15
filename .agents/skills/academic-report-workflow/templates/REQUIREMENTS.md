@@ -2,7 +2,7 @@
 
 | ID | Requirement | Class | Source/location | Priority | Target artifact/section | Acceptance method | Status | Evidence/decision |
 |---|---|---|---|---|---|---|---|---|
-| R-001 |  | Mandatory / Owner preference / Recommended |  | P0-P3 |  |  | Open |  |
+| R-001 |  | Mandatory / Owner preference / Recommended / AI proposal |  | P0-P3 |  |  | Open |  |
 
 ## Scope boundaries
 - In scope:
